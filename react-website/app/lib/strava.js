@@ -224,7 +224,7 @@ async function getAccessToken() {
       refresh_token: refreshToken,
       grant_type: "refresh_token",
     }),
-    cache: "no-store",
+    next: { revalidate: 1800 },
     signal: AbortSignal.timeout(6000),
   });
 
@@ -250,7 +250,7 @@ async function fetchBlockActivities(accessToken) {
 
     const res = await fetch(url.toString(), {
       headers: { Authorization: `Bearer ${accessToken}` },
-      cache: "no-store",
+      next: { revalidate: 1800 },
       signal: AbortSignal.timeout(6000),
     });
 
