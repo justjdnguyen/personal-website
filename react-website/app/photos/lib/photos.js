@@ -113,3 +113,20 @@ export async function getAllTripCounts() {
   );
   return Object.fromEntries(entries);
 }
+
+export async function getAllTripSummaries() {
+  const entries = await Promise.all(
+    TRIPS.map(async (trip) => {
+      const photos = await getPhotosForIds(trip.r2Ids);
+      const coverStem = trip.coverPath.split("/").pop()?.replace(/\.[^.]+$/, "");
+      const coverPhoto =
+        photos.find((p) => p.alt === coverStem) || photos[0] || null;
+      const coverAspect =
+        coverPhoto?.width && coverPhoto?.height
+          ? coverPhoto.width / coverPhoto.height
+          : 1.5;
+      return [trip.id, { count: photos.length, coverAspect }];
+    })
+  );
+  return Object.fromEntries(entries);
+}

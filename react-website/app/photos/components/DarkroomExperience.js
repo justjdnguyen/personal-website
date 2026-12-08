@@ -70,12 +70,12 @@ export default function DarkroomExperience({ trips, totalPhotos }) {
                 </p>
               </div>
 
-              <div className="pointer-events-auto enter-rise flex items-center gap-3">
+              <div className="pointer-events-auto enter-rise flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={toggleLight}
                   aria-pressed={workLight}
-                  className="min-h-[44px] px-4 inline-flex items-center gap-2.5 bg-[#181512]/90 hover:bg-[#221e1a] text-white text-[14px] font-medium rounded-sm transition-colors"
+                  className="min-h-[44px] px-3.5 sm:px-4 inline-flex items-center gap-2 bg-[#181512]/90 hover:bg-[#221e1a] text-white text-[14px] font-medium rounded-sm transition-colors whitespace-nowrap"
                 >
                   <span
                     className={`w-2.5 h-2.5 rounded-full transition-colors ${
@@ -87,7 +87,7 @@ export default function DarkroomExperience({ trips, totalPhotos }) {
                 </button>
                 <Link
                   href="/photos/trips"
-                  className="min-h-[44px] px-4 inline-flex items-center gap-2 bg-[#c9a45a] text-[#0c0a08] text-[14px] font-medium rounded-sm hover:bg-[#d6b36b] transition-colors"
+                  className="min-h-[44px] px-3.5 sm:px-4 inline-flex items-center gap-1.5 bg-[#c9a45a] text-[#0c0a08] text-[14px] font-medium rounded-sm hover:bg-[#d6b36b] transition-colors whitespace-nowrap"
                 >
                   All rolls
                   <span aria-hidden="true">→</span>

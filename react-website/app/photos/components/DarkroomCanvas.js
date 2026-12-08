@@ -91,6 +91,22 @@ function getSameOriginThumb(url) {
   return `/_next/image?url=${encodeURIComponent(url)}&w=640&q=75`;
 }
 
+function createDustTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, "rgba(255,255,255,1)");
+  grad.addColorStop(0.35, "rgba(255,255,255,0.55)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function createTimerTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -560,8 +576,8 @@ export default function DarkroomCanvas({
       clip.position.set(0, -0.04, 0.03);
       pivot.add(clip);
 
-      // Default 3:2 landscape placeholder until texture metadata arrives
-      const initialSize = fitPrintSize(1.5);
+      // Use real server-supplied coverAspect on frame 0 (no stretch flash)
+      const initialSize = fitPrintSize(trip.coverAspect || 1.5);
       const borderX = 0.14;
       const borderY = 0.16;
 
@@ -577,6 +593,8 @@ export default function DarkroomCanvas({
         pivot,
         mat: null,
         tex: null,
+        w: initialSize.w + borderX,
+        h: initialSize.h + borderY,
         centerYOffset: -(initialSize.h + borderY) / 2 - 0.06,
         baseZ: pivot.position.z,
         baseRotZ: (idx % 2 === 0 ? -1 : 1) * (0.02 + (idx % 3) * 0.008),
@@ -590,13 +608,17 @@ export default function DarkroomCanvas({
 
       const tex = loader.load(getSameOriginThumb(trip.cover), (loadedTex) => {
         const img = loadedTex.image;
-        if (!img?.naturalWidth || !img?.naturalHeight) return;
-        const { w, h } = fitPrintSize(img.naturalWidth / img.naturalHeight);
+        const iw = img?.naturalWidth || img?.width;
+        const ih = img?.naturalHeight || img?.height;
+        if (!iw || !ih) return;
+        const { w, h } = fitPrintSize(iw / ih);
         const yOff = -(h + borderY) / 2 - 0.06;
         photoMesh.scale.set(w, h, 1);
         photoMesh.position.y = yOff + 0.01;
         backing.scale.set(w + borderX, h + borderY, 1);
         backing.position.y = yOff;
+        entry.w = w + borderX;
+        entry.h = h + borderY;
         entry.centerYOffset = yOff;
       });
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -638,11 +660,14 @@ export default function DarkroomCanvas({
     }
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
+    const dustTex = createDustTexture();
     const dustMat = new THREE.PointsMaterial({
       color: 0xe66558,
-      size: 0.036,
+      map: dustTex,
+      size: 0.065,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.42,
+      alphaTest: 0.01,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
@@ -855,13 +880,18 @@ export default function DarkroomCanvas({
       benchBounce.intensity = 3.8 + workFactor * 2.2;
       ambient.color.lerpColors(redAmbient, warmAmbient, workFactor);
       ambient.intensity = 0.8 + workFactor * 0.9;
+      const isFocused = focusedIdxRef.current !== null;
       coneMat.uniforms.uColor.value.lerpColors(redColor, warmColor, workFactor);
-      coneMat.uniforms.uOpacity.value = 0.13 - workFactor * 0.075;
+      const targetConeOpacity = isFocused
+        ? 0.025
+        : 0.13 - workFactor * 0.075;
+      coneMat.uniforms.uOpacity.value +=
+        (targetConeOpacity - coneMat.uniforms.uOpacity.value) * 0.1;
       enlargerBeamMat.uniforms.uColor.value.lerpColors(redColor, warmColor, workFactor);
       liquidMat.uniforms.uTime.value = t;
       liquidMat.uniforms.uTint.value.lerpColors(redColor, warmColor, workFactor);
       dustMat.color.lerpColors(redDust, warmDust, workFactor);
-      dustMat.opacity = 0.36 - workFactor * 0.16;
+      dustMat.opacity = isFocused ? 0.12 : 0.42 - workFactor * 0.18;
 
       // Damped pointer look-around
       const targetPx = pointerInside ? pointer.x : Math.sin(t * 0.28) * 0.14;
@@ -880,9 +910,14 @@ export default function DarkroomCanvas({
       if (focusIdx !== null && printEntries[focusIdx]) {
         const entry = printEntries[focusIdx];
         const printCenterY = entry.pivot.position.y + entry.centerYOffset;
-        goalCamX = entry.worldX + (prefersReduced ? 0 : smoothPointer.x * 0.12);
-        goalCamY = printCenterY + (prefersReduced ? 0 : smoothPointer.y * 0.06);
-        goalCamZ = 3.55;
+        const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        const distForHeight = entry.h / (2 * tanHalfFov * 0.62);
+        const distForWidth =
+          entry.w / (2 * tanHalfFov * Math.max(camera.aspect, 0.45) * 0.84);
+        const printZ = entry.baseZ + 0.65;
+        goalCamX = entry.worldX + (prefersReduced ? 0 : smoothPointer.x * 0.08);
+        goalCamY = printCenterY + (prefersReduced ? 0 : smoothPointer.y * 0.05);
+        goalCamZ = printZ + Math.max(2.6, distForHeight, distForWidth);
         goalLookX = entry.worldX;
         goalLookY = printCenterY;
       }
@@ -997,6 +1032,7 @@ export default function DarkroomCanvas({
       backingMat.dispose();
       dustGeo.dispose();
       dustMat.dispose();
+      dustTex.dispose();
       coneMat.dispose();
       enlargerBeamMat.dispose();
       liquidMat.dispose();
