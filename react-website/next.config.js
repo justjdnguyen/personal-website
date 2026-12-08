@@ -1,7 +1,16 @@
+const path = require("path");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  compress: true,
+  poweredByHeader: false,
+  outputFileTracingRoot: path.join(__dirname),
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
+    deviceSizes: [640, 1080, 1600],
+    imageSizes: [64, 256, 384],
     remotePatterns: [
       {
         protocol: "https",
@@ -16,6 +25,28 @@ const nextConfig = {
         hostname: "images.jimmynguyen.dev",
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path(profile\\.jpg|logo_final\\.svg|favicon\\.ico)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/Jimmy_Nguyen_Resume.pdf",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
   },
 };
 
