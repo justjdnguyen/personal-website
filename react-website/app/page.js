@@ -180,26 +180,25 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Editorial portrait — square corners, natural color */}
-              <div
-                className="enter-rise bg-[#181512] p-3"
-                style={{ animationDelay: "140ms" }}
-              >
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#12100e]">
-                  <Image
-                    src="/profile.jpg"
-                    alt="Jimmy Nguyen in Kyoto"
-                    fill
-                    priority
-                    fetchPriority="high"
-                    quality={85}
-                    sizes="(max-width: 768px) 92vw, 380px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex items-center justify-between pt-3 text-[14px] text-[#9e9890]">
-                  <span>Austin, TX</span>
-                  <span>B.Sc. Computer Science, UT Dallas</span>
+              {/* Editorial portrait — Polaroid frame with subtle rightward skew */}
+              <div className="enter-rise" style={{ animationDelay: "140ms" }}>
+                <div className="bg-[#181512] p-3 pb-4 md:rotate-[2deg] hover:rotate-0 transition-transform duration-500 ease-out">
+                  <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#12100e]">
+                    <Image
+                      src="/profile.jpg"
+                      alt="Jimmy Nguyen in Kyoto"
+                      fill
+                      priority
+                      fetchPriority="high"
+                      quality={85}
+                      sizes="(max-width: 768px) 92vw, 380px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between pt-3 text-[14px] text-[#9e9890]">
+                    <span>Austin, TX</span>
+                    <span>B.Sc. Computer Science, UT Dallas</span>
+                  </div>
                 </div>
               </div>
             </div>
