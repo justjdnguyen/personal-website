@@ -3,6 +3,26 @@ export const R2_BASE =
 
 export const TRIPS = [
   {
+    id: "yosemite-2026",
+    name: "Yosemite",
+    sub: "Jun 2026",
+    fullSub: "June 2026",
+    path: "/photos/trips/yosemite-2026",
+    date: { year: 2026, month: 6 },
+    r2Ids: ["yosemite-2026"],
+    coverPath: "trips/yosemite-2026/thumbs/1-0879081_0879081-R1-026-11A.webp",
+  },
+  {
+    id: "vietnam-2026",
+    name: "Vietnam",
+    sub: "Jan 2026",
+    fullSub: "January 2026",
+    path: "/photos/trips/vietnam-2026",
+    date: { year: 2026, month: 1 },
+    r2Ids: ["vietnam-2026"],
+    coverPath: "trips/vietnam-2026/thumbs/1-0884889_0884889-R2-008-2A.webp",
+  },
+  {
     id: "sydney-2025",
     name: "Sydney",
     sub: "Nov 2025",
@@ -35,8 +55,8 @@ export const TRIPS = [
   {
     id: "austin-2025",
     name: "Austin",
-    sub: "May 2025",
-    fullSub: "May 2025",
+    sub: "2025–2026",
+    fullSub: "May 2025 – 2026",
     path: "/photos/trips/austin-2025",
     date: { year: 2025, month: 5 },
     r2Ids: ["austin-2025"],
@@ -51,6 +71,7 @@ export const TRIPS = [
     date: { year: 2025, month: 4 },
     r2Ids: ["japan-2025"],
     coverPath: "trips/japan-2025/thumbs/1-0704401-R2-032-14A.webp",
+    coverV: 2,
   },
   {
     id: "loveland-2025",
@@ -61,6 +82,7 @@ export const TRIPS = [
     date: { year: 2025, month: 4 },
     r2Ids: ["loveland-feb-2025", "loveland-mar-2025", "loveland-apr-2025"],
     coverPath: "trips/loveland-apr-2025/thumbs/1-0704401-R5-071-34.webp",
+    coverV: 2,
   },
 ];
 
@@ -76,14 +98,16 @@ export const SORTED_TRIPS = [...TRIPS].sort((a, b) => {
 });
 
 export function getTripCoverUrl(trip) {
-  return `${R2_BASE}/${trip.coverPath}`;
+  const qs = trip.coverV ? `?v=${trip.coverV}` : "";
+  return `${R2_BASE}/${trip.coverPath}${qs}`;
 }
 
 export function getTripOrigCoverUrl(trip) {
   const origPath = trip.coverPath
     .replace("/thumbs/", "/")
     .replace(/\.webp$/i, ".jpg");
-  return `${R2_BASE}/${origPath}`;
+  const qs = trip.coverV ? `?v=${trip.coverV}` : "";
+  return `${R2_BASE}/${origPath}${qs}`;
 }
 
 export function getTripMeta(tripId) {

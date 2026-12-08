@@ -8,7 +8,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: "The Darkroom — 35mm Film by Jimmy Nguyen",
   description:
-    "Interactive 35mm film darkroom featuring rolls from Sydney, Melbourne, San Francisco, Austin, Japan, and Loveland.",
+    "Interactive 35mm film darkroom featuring rolls from Yosemite, Vietnam, Sydney, Melbourne, San Francisco, Austin, Japan, and Loveland.",
 };
 
 export default async function PhotosPage() {

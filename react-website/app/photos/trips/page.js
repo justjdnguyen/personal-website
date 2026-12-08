@@ -28,8 +28,8 @@ export default async function TripsPage() {
             <h1 className="font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.94] tracking-[-0.02em] text-white mb-4">
               All film rolls
             </h1>
-            <p className="text-[17px] leading-[1.55] text-[#d4cfc8] max-w-lg">
-              Six rolls from 2025 ({totalPhotos} frames on 35mm)
+            <p className="text-[17px] leading-[1.55] text-[#d4cfc8] max-w-lg tabular-nums">
+              {SORTED_TRIPS.length} rolls · {totalPhotos} frames on 35mm
             </p>
           </div>
           <Link

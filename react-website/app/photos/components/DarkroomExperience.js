@@ -147,7 +147,7 @@ export default function DarkroomExperience({ trips, totalPhotos }) {
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {/* Expandable roll jumper bar */}
-                  <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 max-w-full bg-[#0c0a08]/85 p-1.5">
+                  <div className="pointer-events-auto flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible items-center gap-1.5 max-w-full bg-[#0c0a08]/85 p-1.5">
                     {trips.map((trip, i) => {
                       const isHot = hoveredTrip?.id === trip.id;
                       return (
