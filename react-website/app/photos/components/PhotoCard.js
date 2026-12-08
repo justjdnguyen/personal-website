@@ -22,14 +22,14 @@ export default function PhotoCard({ photo, index, onOpen }) {
       style={{ aspectRatio }}
     >
       <Image
-        src={photo.src || photo.thumb}
+        src={photo.thumb || photo.src}
         alt={photo.alt || `Film frame ${index + 1}`}
         fill
+        unoptimized={Boolean(photo.thumb)}
         priority={isPriority}
         loading={isAboveFold ? "eager" : "lazy"}
         fetchPriority={isPriority ? "high" : "auto"}
         decoding="async"
-        quality={85}
         placeholder={useBlur ? "blur" : "empty"}
         blurDataURL={useBlur ? photo.lqip : undefined}
         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

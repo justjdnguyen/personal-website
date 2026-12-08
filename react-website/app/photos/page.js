@@ -1,6 +1,6 @@
 import Navbar from "./components/Navbar";
 import DarkroomExperience from "./components/DarkroomExperience";
-import { TRIPS, getTripOrigCoverUrl } from "./lib/trips";
+import { TRIPS, getTripCoverUrl, getTripOrigCoverUrl } from "./lib/trips";
 import { getAllTripSummaries } from "./lib/photos";
 
 export const revalidate = 3600;
@@ -16,6 +16,7 @@ export default async function PhotosPage() {
   const trips = TRIPS.map((trip) => ({
     ...trip,
     cover: getTripOrigCoverUrl(trip),
+    thumb: getTripCoverUrl(trip),
     count: summaries[trip.id]?.count ?? 0,
     coverAspect: summaries[trip.id]?.coverAspect ?? 1.5,
   }));

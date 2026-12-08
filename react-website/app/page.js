@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import HomeNavbar from "./components/HomeNavbar";
 import Reveal from "./components/Reveal";
-import { TRIPS, getTripOrigCoverUrl } from "./photos/lib/trips";
+import { TRIPS, getTripCoverUrl } from "./photos/lib/trips";
 
 const IMPACT_METRICS = [
   {
@@ -119,7 +119,7 @@ const PREVIEW_ROLLS = TRIPS.slice(0, 3).map((t) => ({
   name: t.name,
   sub: t.sub,
   path: t.path,
-  cover: getTripOrigCoverUrl(t),
+  cover: getTripCoverUrl(t),
 }));
 
 export default function Home() {
@@ -464,9 +464,9 @@ export default function Home() {
                           src={roll.cover}
                           alt={`${roll.name} 35mm film frame`}
                           fill
+                          unoptimized
                           loading="lazy"
                           decoding="async"
-                          quality={85}
                           sizes="(max-width: 768px) 30vw, 210px"
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />

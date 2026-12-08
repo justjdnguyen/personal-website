@@ -87,8 +87,8 @@ const LIQUID_FRAGMENT_SHADER = `
   }
 `;
 
-function getSameOriginPrint(url) {
-  return `/_next/image?url=${encodeURIComponent(url)}&w=1080&q=90`;
+function getSameOriginPrint(url, width = 1080, quality = 90) {
+  return `/_next/image?url=${encodeURIComponent(url)}&w=${width}&q=${quality}`;
 }
 
 function createDustTexture() {
@@ -607,7 +607,15 @@ export default function DarkroomCanvas({
       photoMesh.position.set(0, -(initialSize.h + borderY) / 2 - 0.05, 0.01);
 
       const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-      const tex = loader.load(getSameOriginPrint(trip.cover), (loadedTex) => {
+      const applyTextureProps = (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.generateMipmaps = true;
+        t.minFilter = THREE.LinearMipmapLinearFilter;
+        t.magFilter = THREE.LinearFilter;
+        t.anisotropy = maxAniso;
+        return t;
+      };
+      const syncPrintAspect = (loadedTex) => {
         const img = loadedTex.image;
         const iw = img?.naturalWidth || img?.width;
         const ih = img?.naturalHeight || img?.height;
@@ -621,12 +629,24 @@ export default function DarkroomCanvas({
         entry.w = w + borderX;
         entry.h = h + borderY;
         entry.centerYOffset = yOff;
-      });
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.generateMipmaps = true;
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.anisotropy = maxAniso;
+      };
+      const tex = applyTextureProps(
+        loader.load(
+          getSameOriginPrint(trip.cover, 1080, 90),
+          syncPrintAspect,
+          undefined,
+          () => {
+            if (!trip.thumb) return;
+            const fallbackTex = applyTextureProps(
+              loader.load(getSameOriginPrint(trip.thumb, 828, 90), syncPrintAspect)
+            );
+            if (entry.mat) {
+              entry.mat.uniforms.uMap.value = fallbackTex;
+              entry.tex = fallbackTex;
+            }
+          }
+        )
+      );
 
       const mat = new THREE.ShaderMaterial({
         vertexShader: PRINT_VERTEX_SHADER,

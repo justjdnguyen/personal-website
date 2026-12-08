@@ -29,8 +29,7 @@ export default async function TripsPage() {
               All film rolls
             </h1>
             <p className="text-[17px] leading-[1.55] text-[#d4cfc8] max-w-lg">
-              Six rolls from 2025 ({totalPhotos} frames total), scanned and
-              served directly in AVIF.
+              Six rolls from 2025 ({totalPhotos} frames on 35mm).
             </p>
           </div>
           <Link
@@ -60,8 +59,8 @@ export default async function TripsPage() {
                         src={getTripCoverUrl(trip)}
                         alt={`${trip.name} roll cover`}
                         fill
+                        unoptimized
                         priority={i < 4}
-                        quality={78}
                         decoding="async"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         sizes="128px"

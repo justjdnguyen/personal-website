@@ -210,12 +210,12 @@ export default function DarkroomExperience({ trips, totalPhotos }) {
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0c0a08] mb-3.5">
                   <Image
-                    src={trip.cover}
+                    src={trip.thumb || trip.cover}
                     alt={`${trip.name} 35mm film cover`}
                     fill
+                    unoptimized={Boolean(trip.thumb)}
                     priority={i < 3}
                     fetchPriority={i < 2 ? "high" : "auto"}
-                    quality={86}
                     decoding="async"
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 350px"
                     className="object-cover safelight-print group-hover:scale-[1.03]"

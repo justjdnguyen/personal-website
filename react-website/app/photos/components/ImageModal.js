@@ -159,13 +159,12 @@ export default function ImageModal({ isOpen, onClose, photos, initialIndex }) {
             width: `min(88vw, calc(85dvh * ${aspectWidth / aspectHeight}))`,
           }}
         >
-          {photo.src && !isFullLoaded && (
+          {photo.thumb && !isFullLoaded && (
             <Image
-              src={photo.src}
+              src={photo.thumb}
               alt=""
               fill
-              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              quality={85}
+              unoptimized
               className="object-contain"
               aria-hidden="true"
             />
