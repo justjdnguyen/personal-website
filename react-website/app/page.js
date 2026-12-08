@@ -151,32 +151,34 @@ export default function Home() {
                 </p>
 
                 <div
-                  className="enter-rise flex flex-wrap items-center gap-4"
+                  className="enter-rise flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4"
                   style={{ animationDelay: "180ms" }}
                 >
                   <a
                     href="/Jimmy_Nguyen_Resume.pdf"
                     download
-                    className="min-h-[46px] px-6 inline-flex items-center justify-center bg-[#c9a45a] text-[#0c0a08] text-[15px] font-medium rounded-sm hover:bg-[#d6b36b] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
+                    className="w-full sm:w-auto min-h-[46px] px-6 inline-flex items-center justify-center bg-[#c9a45a] text-[#0c0a08] text-[15px] font-medium rounded-sm hover:bg-[#d6b36b] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
                   >
                     Download résumé
                   </a>
-                  <a
-                    href="https://github.com/justjdnguyen"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[46px] px-5 inline-flex items-center justify-center bg-[#181512] text-white text-[15px] font-medium rounded-sm hover:bg-[#221e1a] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/jimmypdnguyen/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[46px] px-5 inline-flex items-center justify-center bg-[#181512] text-white text-[15px] font-medium rounded-sm hover:bg-[#221e1a] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
-                  >
-                    LinkedIn
-                  </a>
+                  <div className="grid grid-cols-2 sm:contents gap-3">
+                    <a
+                      href="https://github.com/justjdnguyen"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[46px] px-5 inline-flex items-center justify-center bg-[#181512] text-white text-[15px] font-medium rounded-sm hover:bg-[#221e1a] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
+                    >
+                      GitHub
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/jimmypdnguyen/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[46px] px-5 inline-flex items-center justify-center bg-[#181512] text-white text-[15px] font-medium rounded-sm hover:bg-[#221e1a] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
+                    >
+                      LinkedIn
+                    </a>
+                  </div>
                 </div>
               </div>
 

@@ -693,6 +693,7 @@ export default function DarkroomCanvas({
     let currentCamY = 0.05;
     let currentCamZ = 7.6;
     let baseCamZ = 7.6;
+    let baseCamY = 0.05;
     const lookTarget = new THREE.Vector3(0, -0.05, 0);
 
     const clampWalk = (x) => THREE.MathUtils.clamp(x, -maxWalkX, maxWalkX);
@@ -820,7 +821,9 @@ export default function DarkroomCanvas({
       const w = host.clientWidth;
       const h = Math.max(host.clientHeight, 1);
       camera.aspect = w / h;
-      baseCamZ = w < 640 ? 9.4 : w < 1024 ? 8.4 : 7.4;
+      baseCamZ = w < 640 ? 9.6 : w < 1024 ? 8.4 : 7.4;
+      // Lift camera target slightly on portrait phones so the center safelight bulb sits cleanly below top controls
+      baseCamY = w < 640 ? 0.55 : 0.05;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -905,10 +908,10 @@ export default function DarkroomCanvas({
       // Camera target: either walking the room or stepped up close to focused print
       const focusIdx = focusedIdxRef.current;
       let goalCamX = walkTargetXRef.current + (prefersReduced ? 0 : smoothPointer.x * 0.42);
-      let goalCamY = 0.05 + (prefersReduced ? 0 : smoothPointer.y * 0.18);
+      let goalCamY = baseCamY + (prefersReduced ? 0 : smoothPointer.y * 0.18);
       let goalCamZ = baseCamZ;
       let goalLookX = walkTargetXRef.current + (prefersReduced ? 0 : smoothPointer.x * 0.65);
-      let goalLookY = -0.08 + (prefersReduced ? 0 : smoothPointer.y * 0.25);
+      let goalLookY = baseCamY - 0.13 + (prefersReduced ? 0 : smoothPointer.y * 0.25);
 
       if (focusIdx !== null && printEntries[focusIdx]) {
         const entry = printEntries[focusIdx];
@@ -1071,6 +1074,7 @@ export default function DarkroomCanvas({
     <div
       ref={hostRef}
       className="w-full h-full select-none"
+      style={{ touchAction: "pan-y" }}
       aria-label="Interactive walkable 3D red-safelight darkroom"
     />
   );

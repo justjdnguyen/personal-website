@@ -104,6 +104,12 @@ a {
   filter: none;
 }
 
+@media (hover: none) {
+  .safelight-print {
+    filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .enter-rise {
     animation: none;

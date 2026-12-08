@@ -59,8 +59,8 @@ export default function DarkroomExperience({ trips, totalPhotos }) {
           />
 
           {/* Top overlay inside room: bare title + light switch */}
-          <div className="pointer-events-none absolute top-6 left-0 right-0 z-10">
-            <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="pointer-events-none absolute top-4 sm:top-6 left-0 right-0 z-10">
+            <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
               <div className="pointer-events-auto enter-rise">
                 <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.94] tracking-[-0.02em] text-white">
                   The darkroom
