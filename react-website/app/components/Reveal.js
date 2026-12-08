@@ -21,7 +21,7 @@ export default function Reveal({ children, delay = 0, className = "" }) {
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -60px 0px" }
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.05 }
     );
 
     observer.observe(el);
@@ -31,7 +31,7 @@ export default function Reveal({ children, delay = 0, className = "" }) {
   return (
     <div
       ref={ref}
-      style={delay ? { transitionDelay: `${delay}s` } : undefined}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={`reveal-block ${visible ? "is-visible" : ""} ${className}`}
     >
       {children}

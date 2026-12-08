@@ -93,7 +93,7 @@ export default function ImageModal({ isOpen, onClose, photos, initialIndex }) {
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${currentIndex + 1} of ${photos.length}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c0a08]/95"
       style={{ touchAction: "none" }}
       onClick={onClose}
       onTouchStart={onTouchStart}
@@ -101,7 +101,7 @@ export default function ImageModal({ isOpen, onClose, photos, initialIndex }) {
       onTouchEnd={onTouchEnd}
     >
       {/* Counter */}
-      <div className="absolute top-5 left-1/2 -translate-x-1/2 font-outfit text-xs text-white/60 tracking-widest tabular-nums">
+      <div className="absolute top-5 left-1/2 -translate-x-1/2 font-sans text-[14px] text-[#9e9890] tabular-nums">
         {currentIndex + 1} / {photos.length}
       </div>
 
@@ -151,7 +151,7 @@ export default function ImageModal({ isOpen, onClose, photos, initialIndex }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className="relative overflow-hidden rounded-lg"
+          className="relative overflow-hidden bg-[#181512]"
           style={{
             aspectRatio: `${aspectWidth} / ${aspectHeight}`,
             maxHeight: "85dvh",
