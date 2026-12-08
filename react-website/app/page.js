@@ -155,8 +155,9 @@ export default function Home() {
                   style={{ animationDelay: "180ms" }}
                 >
                   <a
-                    href="/Jimmy_Nguyen_Resume.pdf"
-                    download
+                    href="https://drive.google.com/uc?export=download&id=1t7kVjWSQP6sHl9T4PWAx21dgvJX71ZvC"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-full sm:w-auto min-h-[46px] px-6 inline-flex items-center justify-center bg-[#c9a45a] text-[#0c0a08] text-[15px] font-medium rounded-sm hover:bg-[#d6b36b] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
                   >
                     Download résumé
@@ -505,7 +506,7 @@ export default function Home() {
 
       <footer className="py-10 bg-[#120f0d]">
         <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-wrap items-center justify-between gap-4 text-[14px] text-[#9e9890]">
-          <span>© {new Date().getFullYear()} Jimmy Nguyen · Austin, TX</span>
+          <span>© 2027 Jimmy Nguyen · Austin, TX</span>
           <div className="flex items-center gap-6">
             <a
               href="https://github.com/justjdnguyen"
@@ -524,8 +525,9 @@ export default function Home() {
               LinkedIn
             </a>
             <a
-              href="/Jimmy_Nguyen_Resume.pdf"
-              download
+              href="https://drive.google.com/uc?export=download&id=1t7kVjWSQP6sHl9T4PWAx21dgvJX71ZvC"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-white transition-colors"
             >
               Résumé
