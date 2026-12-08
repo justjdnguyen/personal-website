@@ -215,7 +215,7 @@ export default function DarkroomExperience({ trips, totalPhotos }) {
                     fill
                     priority={i < 3}
                     fetchPriority={i < 2 ? "high" : "auto"}
-                    quality={78}
+                    quality={86}
                     decoding="async"
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 350px"
                     className="object-cover safelight-print group-hover:scale-[1.03]"

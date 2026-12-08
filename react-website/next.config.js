@@ -7,10 +7,11 @@ const nextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: path.join(__dirname),
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP preserves natural 35mm film grain & micro-contrast better than AVIF at high speed
+    formats: ["image/webp"],
     minimumCacheTTL: 31536000,
-    deviceSizes: [640, 1080, 1600],
-    imageSizes: [64, 256, 384],
+    deviceSizes: [640, 1080, 1600, 1920],
+    imageSizes: [128, 384, 640, 828],
     remotePatterns: [
       {
         protocol: "https",

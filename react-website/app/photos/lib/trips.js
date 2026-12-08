@@ -79,6 +79,13 @@ export function getTripCoverUrl(trip) {
   return `${R2_BASE}/${trip.coverPath}`;
 }
 
+export function getTripOrigCoverUrl(trip) {
+  const origPath = trip.coverPath
+    .replace("/thumbs/", "/")
+    .replace(/\.webp$/i, ".jpg");
+  return `${R2_BASE}/${origPath}`;
+}
+
 export function getTripMeta(tripId) {
   const found = TRIPS.find((t) => t.id === tripId);
   if (found) {

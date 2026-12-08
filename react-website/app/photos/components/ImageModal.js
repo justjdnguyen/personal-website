@@ -2,7 +2,7 @@
 import { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 
-function getOptimizedUrl(src, width = 1080, quality = 82) {
+function getOptimizedUrl(src, width = 1920, quality = 92) {
   return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
 }
 
@@ -57,7 +57,7 @@ export default function ImageModal({ isOpen, onClose, photos, initialIndex }) {
     const preloaders = targets.map((p) => {
       const img = new window.Image();
       img.decoding = "async";
-      img.src = getOptimizedUrl(p.src, 1080, 82);
+      img.src = getOptimizedUrl(p.src, 1920, 92);
       return img;
     });
     return () => {
@@ -159,13 +159,13 @@ export default function ImageModal({ isOpen, onClose, photos, initialIndex }) {
             width: `min(88vw, calc(85dvh * ${aspectWidth / aspectHeight}))`,
           }}
         >
-          {photo.thumb && !isFullLoaded && (
+          {photo.src && !isFullLoaded && (
             <Image
-              src={photo.thumb}
+              src={photo.src}
               alt=""
               fill
               sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              quality={75}
+              quality={85}
               className="object-contain"
               aria-hidden="true"
             />
@@ -175,8 +175,8 @@ export default function ImageModal({ isOpen, onClose, photos, initialIndex }) {
             src={photo.src}
             alt={photo.alt || `Photo ${currentIndex + 1}`}
             fill
-            sizes="(max-width: 1080px) 90vw, 1080px"
-            quality={82}
+            sizes="(max-width: 1200px) 95vw, 1920px"
+            quality={92}
             priority
             onLoad={() => setLoadedSrc(photo.src)}
             className={`object-contain transition-opacity duration-200 ${

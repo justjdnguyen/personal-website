@@ -39,9 +39,9 @@ const PRINT_FRAGMENT_SHADER = `
     float mixAmt = clamp(max(uReveal, uWorkLight), 0.0, 1.0);
     vec3 finalCol = mix(redLit, trueColor, mixAmt);
 
-    // Crisp inner photographic print border vignette
+    // Subtle vignette only under red safelight; zero darkening when viewing true color
     vec2 edge = abs(vUv - 0.5) * 2.0;
-    float vig = 1.0 - smoothstep(0.88, 1.02, max(edge.x, edge.y)) * 0.14;
+    float vig = 1.0 - smoothstep(0.88, 1.02, max(edge.x, edge.y)) * (0.14 * (1.0 - mixAmt));
 
     gl_FragColor = vec4(finalCol * vig, 1.0);
   }
@@ -87,8 +87,8 @@ const LIQUID_FRAGMENT_SHADER = `
   }
 `;
 
-function getSameOriginThumb(url) {
-  return `/_next/image?url=${encodeURIComponent(url)}&w=640&q=75`;
+function getSameOriginPrint(url) {
+  return `/_next/image?url=${encodeURIComponent(url)}&w=1080&q=90`;
 }
 
 function createDustTexture() {
@@ -606,7 +606,8 @@ export default function DarkroomCanvas({
       photoMesh.scale.set(initialSize.w, initialSize.h, 1);
       photoMesh.position.set(0, -(initialSize.h + borderY) / 2 - 0.05, 0.01);
 
-      const tex = loader.load(getSameOriginThumb(trip.cover), (loadedTex) => {
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      const tex = loader.load(getSameOriginPrint(trip.cover), (loadedTex) => {
         const img = loadedTex.image;
         const iw = img?.naturalWidth || img?.width;
         const ih = img?.naturalHeight || img?.height;
@@ -622,8 +623,10 @@ export default function DarkroomCanvas({
         entry.centerYOffset = yOff;
       });
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.minFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
+      tex.anisotropy = maxAniso;
 
       const mat = new THREE.ShaderMaterial({
         vertexShader: PRINT_VERTEX_SHADER,
