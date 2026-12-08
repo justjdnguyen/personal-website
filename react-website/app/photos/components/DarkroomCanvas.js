@@ -193,7 +193,7 @@ export default function DarkroomCanvas({
     camera.position.set(0, 0.05, 7.6);
 
     // ─── Dynamic room dimensions that scale smoothly as trips grow ──────────
-    const PRINT_SPACING = 2.25;
+    const PRINT_SPACING = 2.55;
     const count = Math.max(trips.length, 1);
     const printsSpan = (count - 1) * PRINT_SPACING;
     const lineHalf = Math.max(5.8, printsSpan / 2 + 2.4);
@@ -519,12 +519,28 @@ export default function DarkroomCanvas({
       color: 0x57443a,
       roughness: 0.72,
     });
-    const backingGeo = new THREE.PlaneGeometry(1.74, 2.2);
+    const unitPlaneGeo = new THREE.PlaneGeometry(1, 1);
     const backingMat = new THREE.MeshStandardMaterial({
       color: 0x1a1412,
       roughness: 0.88,
     });
-    const photoGeo = new THREE.PlaneGeometry(1.58, 1.98);
+
+    // Compute balanced 3D print dimensions preserving exact natural aspect ratio
+    const fitPrintSize = (aspect) => {
+      const safeAspect = Math.max(0.5, Math.min(2.2, aspect || 1.5));
+      const area = 2.55;
+      let w = Math.sqrt(area * safeAspect);
+      let h = w / safeAspect;
+      if (w > 2.15) {
+        w = 2.15;
+        h = w / safeAspect;
+      }
+      if (h > 2.05) {
+        h = 2.05;
+        w = h * safeAspect;
+      }
+      return { w, h };
+    };
 
     const printEntries = [];
     const printHitTargets = [];
@@ -544,11 +560,45 @@ export default function DarkroomCanvas({
       clip.position.set(0, -0.04, 0.03);
       pivot.add(clip);
 
-      const backing = new THREE.Mesh(backingGeo, backingMat);
-      backing.position.set(0, -1.18, -0.01);
+      // Default 3:2 landscape placeholder until texture metadata arrives
+      const initialSize = fitPrintSize(1.5);
+      const borderX = 0.14;
+      const borderY = 0.16;
+
+      const backing = new THREE.Mesh(unitPlaneGeo, backingMat);
+      backing.scale.set(initialSize.w + borderX, initialSize.h + borderY, 1);
+      backing.position.set(0, -(initialSize.h + borderY) / 2 - 0.06, -0.01);
       pivot.add(backing);
 
-      const tex = loader.load(getSameOriginThumb(trip.cover));
+      const entry = {
+        trip,
+        idx,
+        worldX,
+        pivot,
+        mat: null,
+        tex: null,
+        centerYOffset: -(initialSize.h + borderY) / 2 - 0.06,
+        baseZ: pivot.position.z,
+        baseRotZ: (idx % 2 === 0 ? -1 : 1) * (0.02 + (idx % 3) * 0.008),
+        phase: idx * 1.15,
+        reveal: 0,
+      };
+
+      const photoMesh = new THREE.Mesh(unitPlaneGeo);
+      photoMesh.scale.set(initialSize.w, initialSize.h, 1);
+      photoMesh.position.set(0, -(initialSize.h + borderY) / 2 - 0.05, 0.01);
+
+      const tex = loader.load(getSameOriginThumb(trip.cover), (loadedTex) => {
+        const img = loadedTex.image;
+        if (!img?.naturalWidth || !img?.naturalHeight) return;
+        const { w, h } = fitPrintSize(img.naturalWidth / img.naturalHeight);
+        const yOff = -(h + borderY) / 2 - 0.06;
+        photoMesh.scale.set(w, h, 1);
+        photoMesh.position.y = yOff + 0.01;
+        backing.scale.set(w + borderX, h + borderY, 1);
+        backing.position.y = yOff;
+        entry.centerYOffset = yOff;
+      });
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.minFilter = THREE.LinearFilter;
       tex.magFilter = THREE.LinearFilter;
@@ -564,24 +614,15 @@ export default function DarkroomCanvas({
         },
       });
 
-      const photoMesh = new THREE.Mesh(photoGeo, mat);
-      photoMesh.position.set(0, -1.16, 0.01);
+      photoMesh.material = mat;
       photoMesh.userData = { kind: "print", trip, idx };
       pivot.add(photoMesh);
 
+      entry.mat = mat;
+      entry.tex = tex;
+
       printHitTargets.push(photoMesh);
-      printEntries.push({
-        trip,
-        idx,
-        worldX,
-        pivot,
-        mat,
-        tex,
-        baseZ: pivot.position.z,
-        baseRotZ: (idx % 2 === 0 ? -1 : 1) * (0.02 + (idx % 3) * 0.008),
-        phase: idx * 1.15,
-        reveal: 0,
-      });
+      printEntries.push(entry);
     });
     printPositionsRef.current = xs;
 
@@ -838,11 +879,12 @@ export default function DarkroomCanvas({
 
       if (focusIdx !== null && printEntries[focusIdx]) {
         const entry = printEntries[focusIdx];
+        const printCenterY = entry.pivot.position.y + entry.centerYOffset;
         goalCamX = entry.worldX + (prefersReduced ? 0 : smoothPointer.x * 0.12);
-        goalCamY = entry.pivot.position.y - 1.12 + (prefersReduced ? 0 : smoothPointer.y * 0.06);
+        goalCamY = printCenterY + (prefersReduced ? 0 : smoothPointer.y * 0.06);
         goalCamZ = 3.55;
         goalLookX = entry.worldX;
-        goalLookY = entry.pivot.position.y - 1.14;
+        goalLookY = printCenterY;
       }
 
       currentCamX += (goalCamX - currentCamX) * 0.085;
@@ -951,9 +993,8 @@ export default function DarkroomCanvas({
       timer.tex.dispose();
       clipGeo.dispose();
       clipMat.dispose();
-      backingGeo.dispose();
+      unitPlaneGeo.dispose();
       backingMat.dispose();
-      photoGeo.dispose();
       dustGeo.dispose();
       dustMat.dispose();
       coneMat.dispose();
