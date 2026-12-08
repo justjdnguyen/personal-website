@@ -2,8 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import HomeNavbar from "./components/HomeNavbar";
+import MarathonTracker from "./components/MarathonTracker";
 import Reveal from "./components/Reveal";
+import { getMarathonData } from "./lib/strava";
 import { TRIPS, getTripCoverUrl } from "./photos/lib/trips";
+
+export const revalidate = 1800;
 
 const IMPACT_METRICS = [
   {
@@ -122,7 +126,9 @@ const PREVIEW_ROLLS = TRIPS.slice(0, 3).map((t) => ({
   cover: getTripCoverUrl(t),
 }));
 
-export default function Home() {
+export default async function Home() {
+  const marathonData = await getMarathonData();
+
   return (
     <div className="min-h-dvh bg-[#0c0a08] text-white">
       <HomeNavbar />
@@ -424,32 +430,38 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Off the clock — quiet personality portal into the 3D Red-Safelight Darkroom */}
+        {/* Off the clock — 50/50 split: 35mm Darkroom & Austin Marathon Strava tracker */}
         <section
           aria-labelledby="side-heading"
           className="py-20 md:py-28"
         >
           <div className="max-w-6xl mx-auto px-6 md:px-10">
-            <Reveal className="bg-[#161110] p-7 md:p-10">
-              <div className="grid lg:grid-cols-[1fr_1.35fr] gap-8 lg:gap-12 items-center">
+            <Reveal className="flex flex-wrap items-baseline justify-between gap-3 mb-10">
+              <h2
+                id="side-heading"
+                className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.02em] text-white"
+              >
+                Off the clock
+              </h2>
+              <span className="text-[14px] text-[#9e9890]">
+                35mm film · Marathon training
+              </span>
+            </Reveal>
+
+            <div className="grid lg:grid-cols-2 gap-6 items-stretch">
+              {/* Left 50%: 35mm Film Darkroom */}
+              <Reveal className="bg-[#161110] p-7 md:p-8 flex flex-col justify-between gap-7 h-full">
                 <div>
-                  <h2
-                    id="side-heading"
-                    className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.04] tracking-[-0.02em] text-white mb-4"
-                  >
-                    Off the clock
-                  </h2>
-                  <p className="text-[16px] leading-[1.6] text-[#d4cfc8] mb-7">
-                    Outside of work: snowboarding in Colorado and shooting 35mm
-                    film when I travel
+                  <p className="text-[11px] uppercase tracking-[0.08em] text-[#9e9890] mb-1">
+                    35mm film
                   </p>
-                  <Link
-                    href="/photos"
-                    className="min-h-[46px] px-6 inline-flex items-center gap-3 bg-[#d93829] text-white text-[15px] font-medium rounded-sm hover:bg-[#e44636] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
-                  >
-                    Enter the darkroom
-                    <span aria-hidden="true">→</span>
-                  </Link>
+                  <h3 className="font-display text-[28px] md:text-[30px] leading-[1.08] tracking-[-0.02em] text-white mb-3">
+                    The Darkroom
+                  </h3>
+                  <p className="text-[15px] leading-[1.6] text-[#d4cfc8]">
+                    Snowboarding in Colorado and shooting 35mm film when I
+                    travel
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3">
@@ -457,7 +469,7 @@ export default function Home() {
                     <Link
                       key={roll.id}
                       href={roll.path}
-                      className="group block overflow-hidden bg-[#0c0a08]"
+                      className="group relative block overflow-hidden bg-[#0c0a08]"
                     >
                       <div className="relative aspect-[4/5] w-full overflow-hidden">
                         <Image
@@ -467,15 +479,35 @@ export default function Home() {
                           unoptimized
                           loading="lazy"
                           decoding="async"
-                          sizes="(max-width: 768px) 30vw, 210px"
+                          sizes="(max-width: 1024px) 30vw, 175px"
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
+                        <div className="absolute inset-x-0 bottom-0 pt-6 pb-2 px-2.5 bg-gradient-to-t from-[#0c0a08]/80 to-transparent">
+                          <span className="text-[12px] text-[#dedad3]">
+                            {roll.name}
+                          </span>
+                        </div>
                       </div>
                     </Link>
                   ))}
                 </div>
-              </div>
-            </Reveal>
+
+                <div>
+                  <Link
+                    href="/photos"
+                    className="min-h-[46px] px-6 inline-flex items-center gap-3 bg-[#d93829] text-white text-[15px] font-medium rounded-sm hover:bg-[#e44636] hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,transform] duration-200"
+                  >
+                    Enter the darkroom
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </Reveal>
+
+              {/* Right 50%: Austin Marathon Strava Running Tracker */}
+              <Reveal delay={70} className="h-full">
+                <MarathonTracker data={marathonData} />
+              </Reveal>
+            </div>
           </div>
         </section>
 
