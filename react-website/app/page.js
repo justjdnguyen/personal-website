@@ -182,10 +182,10 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Editorial portrait — Polaroid frame with subtle rightward skew */}
+              {/* Editorial portrait — archival paper Polaroid with subtle rightward skew */}
               <div className="enter-rise" style={{ animationDelay: "140ms" }}>
-                <div className="bg-[#181512] p-3 pb-4 md:rotate-[2deg] hover:rotate-0 transition-transform duration-500 ease-out">
-                  <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#12100e]">
+                <div className="bg-[#f2f1ef] p-3.5 pb-6 rounded-[2px] md:rotate-[2deg] hover:rotate-0 transition-transform duration-500 ease-out">
+                  <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#1a1714]">
                     <Image
                       src="/profile.jpg"
                       alt="Jimmy Nguyen in Kyoto"
@@ -197,7 +197,7 @@ export default function Home() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="flex items-center justify-between pt-3 text-[14px] text-[#9e9890]">
+                  <div className="flex items-center justify-between pt-4 text-[14px] text-[#4f4840]">
                     <span>Austin, TX</span>
                     <span>B.Sc. Computer Science, UT Dallas</span>
                   </div>
