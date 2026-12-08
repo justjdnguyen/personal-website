@@ -8,15 +8,15 @@ import { TRIPS, getTripCoverUrl } from "./photos/lib/trips";
 const IMPACT_METRICS = [
   {
     figure: "−88%",
-    detail: "Monthly container cost after migrating Amazon EKS workloads to ECS Fargate, saving 160+ engineering hours per quarter.",
+    detail: "Monthly container cost after migrating Amazon EKS workloads to ECS Fargate, saving 160+ engineering hours per quarter",
   },
   {
     figure: "−92%",
-    detail: "Annual S3 audit logging spend ($180K to ~$15K/year) across 700+ PII/PHI buckets, cutting Wiz medium findings 80%.",
+    detail: "Annual S3 audit logging spend ($180K to ~$15K/year) across 700+ PII/PHI buckets, cutting Wiz medium findings 80%",
   },
   {
     figure: "10,000+",
-    detail: "Production IAM roles analyzed organization-wide, driving removal of 30% obsolete roles to reduce attack surface.",
+    detail: "Production IAM roles analyzed organization-wide, driving removal of 30% obsolete roles to reduce attack surface",
   },
 ];
 
@@ -27,10 +27,10 @@ const EXPERIENCES = [
     period: "June 2026 – Present",
     location: "Austin, TX",
     bullets: [
-      "Building Visa’s new Finance Data Platform for revenue reporting and analytics, integrating 3+ source systems (MongoDB, Oracle, GraphQL APIs) with Python, SQL, and Spark.",
-      "Developed Python and SQL reconciliation suites comparing the legacy revenue analytics platform against the new platform across client hierarchies, dimension mappings, and financial measures.",
-      "Contributed to a centralized pricing data model (fact/dimension tables, surrogate keys, effective-dated records) linking fee schedules, billing lines, and product catalogs.",
-      "Monitor and troubleshoot production revenue pipelines on 2-hour cycles via Control-M, resolving Spark and SQL failures during month-end close.",
+      "Building Visa’s new Finance Data Platform for revenue reporting and analytics, integrating 3+ source systems (MongoDB, Oracle, GraphQL APIs) with Python, SQL, and Spark",
+      "Developed Python and SQL reconciliation suites comparing the legacy revenue analytics platform against the new platform across client hierarchies, dimension mappings, and financial measures",
+      "Contributed to a centralized pricing data model (fact/dimension tables, surrogate keys, effective-dated records) linking fee schedules, billing lines, and product catalogs",
+      "Monitor and troubleshoot production revenue pipelines on 2-hour cycles via Control-M, resolving Spark and SQL failures during month-end close",
     ],
     stack: ["Python", "SQL", "Apache Spark", "MongoDB", "Oracle", "GraphQL", "Control-M"],
   },
@@ -40,11 +40,11 @@ const EXPERIENCES = [
     period: "Jan 2025 – June 2026",
     location: "Houston, TX",
     bullets: [
-      "Developed a multi-agent automation pipeline to detect, classify, remediate, and audit cloud security misconfigurations, with CI/CD-driven deployment, post-deploy validation, and automated audit artifacts.",
-      "Migrated containerized workloads from Amazon EKS to ECS with Fargate, delivering 88% lower monthly infrastructure costs and a 100% reduction in cluster management effort, saving 160+ engineering hours per quarter.",
-      "Designed an event-driven backend enabling CloudTrail object-level logging for 700+ S3 buckets containing PII/PHI, reducing Wiz medium findings by 80% and cutting audit logging costs from ~$180K to ~$15K/year.",
-      "Performed large-scale IAM role analysis across 10,000+ roles, identifying never-used roles and roles older than one year, and drove deletion of obsolete roles (30%) from production.",
-      "Built and scaled an automated metadata-enrichment service (AutoTag) deployed across the organization, applying standardized ownership and application tags to newly created resources through event-based processing.",
+      "Developed a multi-agent automation pipeline to detect, classify, remediate, and audit cloud security misconfigurations, with CI/CD-driven deployment, post-deploy validation, and automated audit artifacts",
+      "Migrated containerized workloads from Amazon EKS to ECS with Fargate, delivering 88% lower monthly infrastructure costs and a 100% reduction in cluster management effort, saving 160+ engineering hours per quarter",
+      "Designed an event-driven backend enabling CloudTrail object-level logging for 700+ S3 buckets containing PII/PHI, reducing Wiz medium findings by 80% and cutting audit logging costs from ~$180K to ~$15K/year",
+      "Performed large-scale IAM role analysis across 10,000+ roles, identifying never-used roles and roles older than one year, and drove deletion of obsolete roles (30%) from production",
+      "Built and scaled an automated metadata-enrichment service (AutoTag) deployed across the organization, applying standardized ownership and application tags to newly created resources through event-based processing",
     ],
     stack: ["AWS", "Python", "Terraform", "ECS Fargate", "EKS", "CloudTrail", "IAM", "Bedrock"],
   },
@@ -54,7 +54,7 @@ const EXPERIENCES = [
     period: "Mar 2024 – Dec 2024",
     location: "Houston, TX",
     bullets: [
-      "Automated collection and normalization of security telemetry from third-party systems through scheduled jobs with validation and error handling, supporting continuous posture monitoring and remediation.",
+      "Automated collection and normalization of security telemetry from third-party systems through scheduled jobs with validation and error handling, supporting continuous posture monitoring and remediation",
     ],
     stack: ["Python", "Security Telemetry", "Automation"],
   },
@@ -64,7 +64,7 @@ const EXPERIENCES = [
     period: "June 2023 – Aug 2023",
     location: "Houston, TX",
     bullets: [
-      "Implemented RESTful API endpoints and extracted functionality from a legacy monolith into service-oriented components to enable incremental migration.",
+      "Implemented RESTful API endpoints and extracted functionality from a legacy monolith into service-oriented components to enable incremental migration",
     ],
     stack: ["C#", "React", "Node.js", "SQL Server"],
   },
@@ -336,13 +336,13 @@ export default function Home() {
                   <li className="text-[16px] leading-[1.6] text-[#dedad3]">
                     Built a multi-user chat interface for Amazon Q CLI by
                     wrapping CLI execution behind a Node.js and Express service
-                    and streaming responses to React over WebSockets.
+                    and streaming responses to React over WebSockets
                   </li>
                   <li className="text-[16px] leading-[1.6] text-[#dedad3]">
                     Implemented per-user session isolation with 1-hour
                     idle-timeout cleanup and AWS SSO (IAM Identity Center)
                     authentication, including token-expiration monitoring and
-                    proactive re-auth flows.
+                    proactive re-auth flows
                   </li>
                 </ul>
                 <div className="flex flex-wrap gap-2">
@@ -374,7 +374,7 @@ export default function Home() {
                 <p className="text-[15px] leading-[1.6] text-[#b5afa8] mt-8">
                   Writing production software since a sophomore computer science
                   class in 2017 — focused on reliable data systems, cloud
-                  automation, and clean developer tools.
+                  automation, and clean developer tools
                 </p>
               </Reveal>
             </div>
@@ -439,9 +439,8 @@ export default function Home() {
                     Off the clock
                   </h2>
                   <p className="text-[16px] leading-[1.6] text-[#d4cfc8] mb-7">
-                    Outside of engineering: snowboarding in Colorado and
-                    shooting 35mm film when I travel. I built a small darkroom
-                    archive to keep 364 scans from six trips organized.
+                    Outside of work: snowboarding in Colorado and shooting 35mm
+                    film when I travel
                   </p>
                   <Link
                     href="/photos"
@@ -493,10 +492,6 @@ export default function Home() {
               >
                 Get in touch
               </h2>
-              <p className="text-[17px] leading-[1.6] text-[#b5afa8] max-w-xl mb-8">
-                Always glad to talk data engineering, cloud architecture, side
-                projects, or good film stocks.
-              </p>
               <a
                 href="mailto:jimmynguyen2468@gmail.com"
                 className="inline-block font-display text-[clamp(1.75rem,4.5vw,3.5rem)] leading-tight text-[#c9a45a] hover:text-white transition-colors break-all"

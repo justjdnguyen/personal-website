@@ -29,7 +29,7 @@ export default async function TripsPage() {
               All film rolls
             </h1>
             <p className="text-[17px] leading-[1.55] text-[#d4cfc8] max-w-lg">
-              Six rolls from 2025 ({totalPhotos} frames on 35mm).
+              Six rolls from 2025 ({totalPhotos} frames on 35mm)
             </p>
           </div>
           <Link
